@@ -6,14 +6,13 @@
 	name = Your Name
 	email = you@example.com
 
-# Commit signing (optional). With the 1Password SSH agent (a personal machine; a PC without
-# 1Password just leaves this out, or points at its own key):
+# Commit signing (optional). With Bitwarden desktop's SSH agent (a personal machine; .zshrc
+# points SSH_AUTH_SOCK at it), git's own ssh-keygen signs through the agent, so no signing
+# program is needed. A PC without it just leaves this out, or points at its own key:
 # [user]
 # 	signingkey = ssh-ed25519 AAAA...
 # [gpg]
 # 	format = ssh
-# [gpg "ssh"]
-# 	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign   # macOS; Linux: /opt/1Password/op-ssh-sign
 # [commit]
 # 	gpgsign = true
 

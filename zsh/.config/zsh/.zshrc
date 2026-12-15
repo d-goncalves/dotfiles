@@ -26,9 +26,10 @@ path=("$HOME/.local/bin" $path)
 [[ -r "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
 [[ -r "$HOME/.local/bin/env" ]] && . "$HOME/.local/bin/env"
 
-# 1Password SSH agent, only when its socket exists: the Linux/WSL path, or the macOS app's own.
-# A machine without 1Password (a work PC, say) skips this and keeps its normal ssh-agent.
-for sock in "$HOME/.1password/agent.sock" "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"; do
+# Bitwarden desktop's SSH agent (keys in Vaultwarden), only when its socket exists: the
+# Mac App Store build's path, or the website/Linux build's. A machine without it (a work
+# PC, say) skips this and keeps its normal ssh-agent. git signs commits through it too.
+for sock in "$HOME/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock" "$HOME/.bitwarden-ssh-agent.sock"; do
     if [[ -S $sock ]]; then export SSH_AUTH_SOCK="$sock"; break; fi
 done
 unset sock
