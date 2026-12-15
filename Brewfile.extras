@@ -22,6 +22,5 @@ brew "rust"
 
 # macOS only
 brew "batt" if OS.mac?
-cask "1password-cli" if OS.mac?
 cask "claude-code" if OS.mac?
 cask "libreoffice" if OS.mac?
